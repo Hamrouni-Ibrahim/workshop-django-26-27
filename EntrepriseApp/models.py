@@ -38,6 +38,7 @@ class Utilisateur(AbstractUser):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     telephone = models.CharField(max_length=8)
+    REQUIRED_FIELDS = ['email','telephone']
     def __str__(self):
         return self.username
 
