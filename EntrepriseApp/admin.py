@@ -5,6 +5,13 @@ from django.contrib.auth.forms import UserCreationForm
 from .models import Entreprise, Utilisateur
 from VehiculesApp.models import Vehicule
 
+admin.site_header = 'TransConnect Administration'
+admin.site.site_title = 'TransConnect Admin'
+admin.site.index_title = 'tableau de bord'
+    
+
+
+
 
 class UtilisateurCreationForm(UserCreationForm):
     class Meta:

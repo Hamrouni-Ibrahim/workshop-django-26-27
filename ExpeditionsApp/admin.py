@@ -1,4 +1,6 @@
 from django.contrib import admin
+from django.contrib import messages
+from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils.html import format_html
 from django.utils import timezone
@@ -32,18 +34,6 @@ class OffreInline(admin.StackedInline):
 	can_delete = False
 
 
-@admin.action(description='Clôturer les expéditions sélectionnées')
-def cloturer_expeditions(modeladmin, request, queryset):
-	count = 0
-	with transaction.atomic():
-		for expedition in queryset.filter(statut='en_cours'):
-			expedition.statut = 'livree'
-			expedition.full_clean()
-			expedition.save()
-			count += 1
-	modeladmin.message_user(request, f'{count} expédition(s) clôturée(s).')
-
-
 @admin.display(description='Statut')
 def statut_colore(self, obj):
 	colors = {
@@ -71,7 +61,7 @@ class ExpeditionAdmin(admin.ModelAdmin):
 	list_per_page = 25
 	autocomplete_fields = ('entreprise',)
 	readonly_fields = ('reference', 'created_at', 'updated_at', 'statut_colore')
-	actions = (cloturer_expeditions,)
+	actions = ['make_it_livree']
 	inlines = [OffreInline]
 	fieldsets = (
 		('Trajet', {'fields': ('reference', 'entreprise', 'ville_depart', 'ville_arrivee')}),
@@ -79,5 +69,24 @@ class ExpeditionAdmin(admin.ModelAdmin):
 		('Suivi', {'fields': ('statut', 'statut_colore', 'created_at', 'updated_at')}),
 	)
 	statut_colore = statut_colore
+
+	@admin.action(description='Marquer comme livrées')
+	def make_it_livree(self, request, queryset):
+		errors = []
+
+		invalid_count = queryset.exclude(statut='en_cours').count()
+		if invalid_count:
+			errors.append(f"{invalid_count} expédition(s) ne sont pas en cours.")
+
+		for expedition in queryset.filter(statut='en_cours'):
+			expedition.statut = 'livree'
+			try:
+				expedition.full_clean()
+				expedition.save()
+			except ValidationError as e:
+				errors.append(f"{expedition.reference} : {e.messages[0]}")
+
+		for e in errors:
+			self.message_user(request, e, messages.ERROR)
 
 
