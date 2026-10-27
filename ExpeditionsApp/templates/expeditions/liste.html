@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Expéditions publiées</title>
+</head>
+<body>
+    <h1>Expéditions publiées</h1>
+    {% for expedition in expeditions %}
+        <article>
+            <h2>
+                <a href="{% url 'expeditions:detail' expedition.reference %}">
+                    {{ expedition.reference }}
+                </a>
+            </h2>
+            <p><strong>Départ :</strong> {{ expedition.ville_depart }}</p>
+            <p><strong>Arrivée :</strong> {{ expedition.ville_arrivee }}</p>
+            <p><strong>Date souhaitée :</strong> {{ expedition.date_souhaitee|date:"d/m/Y" }}</p>
+            <p><strong>Poids :</strong> {{ expedition.poids_kg }} kg</p>
+            <p><strong>Entreprise :</strong> {{ expedition.entreprise.raison_sociale }}</p>
+        </article>
+    {% empty %}
+        <p>Aucune expédition publiée pour le moment.</p>
+    {% endfor %}
+</body>
+</html>

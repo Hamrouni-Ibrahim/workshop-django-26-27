@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Détails de l’expédition {{ expedition.reference }}</title>
+</head>
+<body>
+    <h1>Détails de l’expédition {{ expedition.reference }}</h1>
+    <p><strong>Départ :</strong> {{ expedition.ville_depart }}</p>
+    <p><strong>Arrivée :</strong> {{ expedition.ville_arrivee }}</p>
+    <p><strong>Date souhaitée :</strong> {{ expedition.date_souhaitee|date:"d/m/Y" }}</p>
+    <p><strong>Poids :</strong> {{ expedition.poids_kg }} kg</p>
+    <p><strong>Statut :</strong> {{ expedition.get_statut_display }}</p>
+    <p><strong>Entreprise :</strong> {{ expedition.entreprise.raison_sociale }}</p>
+    <p><strong>Description :</strong> {{ expedition.description }}</p>
+
+    <h2>Offres</h2>
+    {% for offre in offres %}
+        <article>
+            <p><strong>Transporteur :</strong> {{ offre.transporteur.raison_sociale }}</p>
+            <p><strong>Prix :</strong> {{ offre.prix }}</p>
+            <p><strong>Délai :</strong> {{ offre.delai_jours }} jours</p>
+            <p><strong>Véhicule :</strong> {{ offre.vehicule }}</p>
+            <p><strong>Statut :</strong> {{ offre.get_statut_display }}</p>
+        </article>
+    {% empty %}
+        <p>Aucune offre pour cette expédition.</p>
+    {% endfor %}
+</body>
+</html>
