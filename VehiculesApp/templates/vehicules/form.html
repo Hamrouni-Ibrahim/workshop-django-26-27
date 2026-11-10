@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Formulaire véhicule</title>
+</head>
+<body>
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Formulaire véhicule</title>
+</head>
+<body>
+<h1>Formulaire véhicule</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+    <button type="submit">Enregistrer</button>
+    <a href="{% url 'vehicules:list' %}">Liste des véhicules</a>
+</form>
+</body>
+</html>
+</body>
+</html>

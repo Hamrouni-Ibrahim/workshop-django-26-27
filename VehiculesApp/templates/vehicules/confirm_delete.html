@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Supprimer le véhicule</title>
+</head>
+<body>
+    <h1>Supprimer le véhicule {{ vehicule.immatriculation }} ?</h1>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirmer la suppression</button>
+    </form>
+    <a href="{% url 'vehicules:list' %}">Annuler</a>
+</body>
+</html>

@@ -6,6 +6,10 @@
 </head>
 <body>
     <h1>Expéditions publiées</h1>
+    <p>
+        <a href="{% url 'expeditions:create' %}">Créer une expédition</a>
+        <a href="{% url 'offres:liste' %}">Liste des offres</a>
+    </p>
     {% for expedition in expeditions %}
         <article>
             <h2>
@@ -18,6 +22,8 @@
             <p><strong>Date souhaitée :</strong> {{ expedition.date_souhaitee|date:"d/m/Y" }}</p>
             <p><strong>Poids :</strong> {{ expedition.poids_kg }} kg</p>
             <p><strong>Entreprise :</strong> {{ expedition.entreprise.raison_sociale }}</p>
+            <a href="{% url 'expeditions:update' expedition.reference %}">Modifier</a>
+            <a href="{% url 'expeditions:delete' expedition.reference %}">Supprimer</a>
         </article>
     {% empty %}
         <p>Aucune expédition publiée pour le moment.</p>

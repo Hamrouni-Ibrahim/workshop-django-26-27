@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Formulaire d’expédition</title>
+</head>
+<body>
+    <h1>Formulaire d’expédition</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enregistrer</button>
+    </form>
+    <a href="{% url 'expeditions:liste' %}">Liste des expéditions</a>
+</body>
+</html>

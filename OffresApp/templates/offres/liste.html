@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Liste des offres</title>
+</head>
+<body>
+    <h1>Liste des offres</h1>
+    <p>
+        <a href="{% url 'offres:ajouter' %}">Proposer une offre</a>
+        <a href="{% url 'expeditions:liste' %}">Liste des expéditions</a>
+    </p>
+    {% for offre in offres %}
+        <article>
+            <h2><a href="{% url 'offres:detail' offre.pk %}">Offre #{{ offre.pk }}</a></h2>
+            <p><strong>Expédition :</strong> {{ offre.expedition.reference }}</p>
+            <p><strong>Transporteur :</strong> {{ offre.transporteur.raison_sociale }}</p>
+            <p><strong>Prix :</strong> {{ offre.prix }}</p>
+            <p><strong>Délai :</strong> {{ offre.delai_jours }} jours</p>
+            <p><strong>Statut :</strong> {{ offre.get_statut_display }}</p>
+            {% if offre.statut == 'proposee' %}
+                <a href="{% url 'offres:update' offre.pk %}">Modifier</a>
+                <a href="{% url 'offres:delete' offre.pk %}">Supprimer</a>
+            {% endif %}
+        </article>
+    {% empty %}
+        <p>Aucune offre enregistrée pour le moment.</p>
+    {% endfor %}
+</body>
+</html>

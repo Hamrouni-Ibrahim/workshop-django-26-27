@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Choisir une entreprise chargeur</title>
+</head>
+<body>
+    <h1>Choisir l’entreprise chargeur</h1>
+    <ul>
+        {% for chargeur in chargeurs %}
+            <li>
+                <a href="{% url 'expeditions:create-for-company' chargeur.pk %}">
+                    {{ chargeur.raison_sociale }}
+                </a>
+            </li>
+        {% empty %}
+            <li>Aucune entreprise chargeur enregistrée.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'expeditions:liste' %}">Retour à la liste</a>
+</body>
+</html>

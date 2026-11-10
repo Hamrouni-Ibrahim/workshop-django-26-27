@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Supprimer l’expédition</title>
+</head>
+<body>
+    <h1>Supprimer l’expédition {{ expedition.reference }} ?</h1>
+    <p>Cette action supprimera également les offres associées.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirmer la suppression</button>
+    </form>
+    <a href="{% url 'expeditions:detail' expedition.reference %}">Annuler</a>
+</body>
+</html>

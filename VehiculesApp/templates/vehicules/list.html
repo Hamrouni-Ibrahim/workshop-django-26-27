@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Liste des véhicules</title>
+</head>
+<body>
+    <h1>Liste des véhicules</h1>
+    <p><a href="{% url 'vehicules:create' %}">Ajouter un véhicule</a></p>
+    {% for vehicule in vehicules %}
+        <article>
+            <h2><a href="{% url 'vehicules:detail' vehicule.pk %}">{{ vehicule.immatriculation }}</a></h2>
+            <p><strong>Type :</strong> {{ vehicule.get_type_vehicule_display }}</p>
+            <p><strong>Capacité :</strong> {{ vehicule.capacite_kg }} kg</p>
+            <p><strong>Disponible :</strong> {{ vehicule.disponible|yesno:"Oui,Non" }}</p>
+            <p><strong>Entreprise :</strong> {{ vehicule.entreprise.raison_sociale }}</p>
+            <a href="{% url 'vehicules:update' vehicule.pk %}">Modifier</a>
+            <a href="{% url 'vehicules:delete' vehicule.pk %}">Supprimer</a>
+        </article>
+    {% empty %}
+        <p>Aucun véhicule enregistré pour le moment.</p>
+    {% endfor %}
+</body>
+</html>

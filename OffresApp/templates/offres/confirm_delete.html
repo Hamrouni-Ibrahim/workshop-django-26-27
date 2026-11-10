@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Supprimer l’offre</title>
+</head>
+<body>
+    <h1>Supprimer l’offre #{{ offre.pk }} ?</h1>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirmer la suppression</button>
+    </form>
+    <a href="{% url 'offres:detail' offre.pk %}">Annuler</a>
+</body>
+</html>

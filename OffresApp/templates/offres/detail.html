@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Détails de l’offre</title>
+</head>
+<body>
+    <h1>Détails de l’offre #{{ offre.pk }}</h1>
+    <p><strong>Expédition :</strong> <a href="{% url 'expeditions:detail' offre.expedition.reference %}">{{ offre.expedition.reference }}</a></p>
+    <p><strong>Transporteur :</strong> {{ offre.transporteur.raison_sociale }}</p>
+    <p><strong>Véhicule :</strong> {{ offre.vehicule }}</p>
+    <p><strong>Prix :</strong> {{ offre.prix }}</p>
+    <p><strong>Délai :</strong> {{ offre.delai_jours }} jours</p>
+    <p><strong>Statut :</strong> {{ offre.get_statut_display }}</p>
+    {% if offre.statut == 'proposee' %}
+        <a href="{% url 'offres:update' offre.pk %}">Modifier</a>
+        <a href="{% url 'offres:delete' offre.pk %}">Supprimer</a>
+    {% endif %}
+    <p><a href="{% url 'offres:liste' %}">Liste des offres</a></p>
+</body>
+</html>
