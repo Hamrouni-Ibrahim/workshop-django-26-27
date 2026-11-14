@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Accueil{% endblock %}
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">Plateforme de transport</p>
+    <h1>{% if name %}Bonjour {{ name }}{% else %}Gérez vos transports avec simplicité{% endif %}</h1>
+    <p class="hero-text">Centralisez vos expéditions, vos véhicules et les offres de vos transporteurs dans un seul espace.</p>
+    <div class="hero-actions">
+        <a class="button" href="{% url 'expeditions:liste' %}">Explorer les expéditions</a>
+        <a class="button button-secondary" href="{% url 'admin:index' %}">Ouvrir l’administration</a>
+    </div>
+</section>
+<section class="card-grid home-cards">
+    <a class="card link-card" href="{% url 'expeditions:liste' %}"><span class="icon">↗</span><h2>Expéditions</h2><p class="muted">Publiez et suivez les demandes de livraison.</p></a>
+    <a class="card link-card" href="{% url 'vehicules:list' %}"><span class="icon">▣</span><h2>Véhicules</h2><p class="muted">Gérez votre flotte et ses disponibilités.</p></a>
+    <a class="card link-card" href="{% url 'offres:liste' %}"><span class="icon">◆</span><h2>Offres</h2><p class="muted">Consultez les propositions des transporteurs.</p></a>
+</section>
+{% endblock %}

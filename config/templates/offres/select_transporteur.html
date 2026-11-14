@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Nouvelle offre{% endblock %}
+{% block content %}<h1>Choisir un transporteur</h1><div class="card-grid">{% for entreprise in transporteurs %}<a class="card link-card" href="{% url 'offres:ajouter-pour-transporteur' entreprise.pk %}"><h2>{{ entreprise.raison_sociale }}</h2><p class="muted">{{ entreprise.adresse }}</p></a>{% empty %}<p>Aucun transporteur disponible.</p>{% endfor %}</div>{% endblock %}

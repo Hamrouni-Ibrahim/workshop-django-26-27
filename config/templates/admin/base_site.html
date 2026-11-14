@@ -1,0 +1,5 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{{ title }} | TransConnect{% endblock %}
+{% block branding %}<h1 id="site-name"><a href="{% url 'admin:index' %}">TransConnect Administration</a></h1>{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin.css' %}">{% endblock %}

@@ -1,16 +1,35 @@
-# AI usage log
+# AI-assisted review log
 
-## Entry 2026-10-06
+## Mass-assignment review
 
-- Tool used: GitHub Copilot
-- Prompt: Review the TransConnect Django models against the workshop requirements, identify the remaining differences, and complete the model and database work.
-- Summary of the output: The review identified missing automatic generation for `user_id` and `reference`, differences in field names and status values, and the missing workshop traceability file.
-- Differences identified compared with the requirements: `Entreprise` used `gerant` instead of `utilisateur`; `Expedition` used `ville_arrive` and the shorter status values; `Offres` was plural and used `delai_jour`; identifiers were not generated automatically.
-- Corrections and reasons: Added UUID-based defaults for `user_id` and `reference`, aligned the field names and choices with the workshop, renamed the offer model to `Offre`, and regenerated the migrations. The existing database was updated through Django migrations so the previous data and relationships were preserved where possible.
+### 1. Vehicle creation and update
 
-### Section IV - Bug Hunt: Offre
+The vehicle form uses an explicit field list in `VehiculesApp/forms.py`. It
+does not expose `entreprise`, `created_at`, or `updated_at` to the client.
+The current company is selected through the URL and assigned server-side in
+`VehiculeCreateView.form_valid()`. This prevents a submitted form from
+moving a vehicle to an arbitrary company.
 
-1. `prix` was declared as a `CharField`. It was changed to a `DecimalField` because a price is a numeric  value and should not be stored as text.
-2. `delai_jours` was declared as an `IntegerField`. It must be changed into  `PositiveIntegerField` because a delivery delay cannot be negative.
-3. `date_proposition` used `auto_now=True`. It was changed to `auto_now_add=True` so the date records when the offer was created and does not change every time the offer is updated.
-4. `vehicule` used `null=True`. This was removed because the workshop requires every offer to be associated with a vehicle.
+The form also excludes generated timestamps and validates the remaining
+fields through the model's `full_clean()` call in `Vehicule.save()`.
+
+### 2. Offer creation and update
+
+The offer form exposes only `expedition`, `vehicule`, `prix`, and
+`delai_jours`. It does not expose `transporteur`, `statut`, or generated
+date fields. `OffreCreateView` gets the transport company from the
+`entreprise_id` URL parameter and assigns it in `form_valid()`. The model
+default keeps every newly created offer at `proposee`; a client cannot submit
+`statut=acceptee` to bypass the charger's workflow.
+
+`get_form()` restricts the choices to published expeditions and available
+vehicles belonging to the selected transport company. Model validation still
+runs during save, and `ValidationError` is returned to the form as a normal
+form error instead of an HTTP 500 response.
+
+## Lessons learned
+
+Using `fields = '__all__'` would expose relationship, workflow, and
+auto-generated fields to a public form. Explicit field lists combined with
+server-side assignment are required whenever a value comes from the
+request context rather than from the user.

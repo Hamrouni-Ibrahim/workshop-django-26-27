@@ -1,0 +1,29 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}TransConnect{% endblock %} · TransConnect</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% url 'home' %}"><span class="brand-mark">T</span> TransConnect</a>
+        <nav class="main-nav" aria-label="Navigation principale">
+            <a href="{% url 'expeditions:liste' %}">Expéditions</a>
+            <a href="{% url 'vehicules:list' %}">Véhicules</a>
+            <a href="{% url 'offres:liste' %}">Offres</a>
+            <a href="{% url 'admin:index' %}">Administration</a>
+        </nav>
+    </header>
+    <main class="container">
+        {% if messages %}
+            {% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">TransConnect · Gestion de transport simplifiée</footer>
+</body>
+</html>

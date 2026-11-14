@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Supprimer{% endblock %}
+{% block content %}<div class="card"><h1>Supprimer ce véhicule ?</h1><form method="post">{% csrf_token %}<button class="button" type="submit">Confirmer la suppression</button></form></div>{% endblock %}

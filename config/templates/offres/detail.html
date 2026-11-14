@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Offre{% endblock %}
+{% block content %}<div class="card"><p class="eyebrow">Offre de transport</p><h1>{{ offre.expedition.reference }}</h1><p><strong>Transporteur :</strong> {{ offre.transporteur.raison_sociale }}</p><p><strong>Véhicule :</strong> {{ offre.vehicule.immatriculation }}</p><p><strong>Prix :</strong> {{ offre.prix }}</p><p><strong>Statut :</strong> {{ offre.get_statut_display }}</p><a class="button" href="{% url 'offres:update' offre.pk %}">Modifier</a></div>{% endblock %}

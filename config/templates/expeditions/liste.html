@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Expéditions{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Logistique</p>
+            <h1>Expéditions publiées</h1>
+            <p class="muted">Suivez les demandes de transport disponibles.</p>
+        </div>
+        <a class="button" href="{% url 'expeditions:create' %}">Nouvelle expédition</a>
+    </div>
+    <div class="card-grid">
+    {% for expedition in expeditions %}
+        <article class="card">
+            <div class="card-header">
+                <span class="badge">{{ expedition.get_statut_display }}</span>
+                <span class="muted">{{ expedition.date_souhaitee|date:"d/m/Y" }}</span>
+            </div>
+            <h2 class="card-title">
+                <a href="{% url 'expeditions:detail' expedition.reference %}">
+                    {{ expedition.reference }}
+                </a>
+            </h2>
+            <p class="route">{{ expedition.ville_depart }} <span>→</span> {{ expedition.ville_arrivee }}</p>
+            <p class="muted">{{ expedition.poids_kg }} kg · {{ expedition.entreprise.raison_sociale }}</p>
+            <div class="card-actions">
+                <a href="{% url 'expeditions:detail' expedition.reference %}">Voir le détail</a>
+                <a href="{% url 'expeditions:update' expedition.reference %}">Modifier</a>
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-state">Aucune expédition publiée pour le moment.</div>
+    {% endfor %}
+    </div>
+{% endblock %}

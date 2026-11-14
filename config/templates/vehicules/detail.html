@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}{{ vehicule.immatriculation }}{% endblock %}
+{% block content %}<div class="card"><p class="eyebrow">Véhicule</p><h1>{{ vehicule.immatriculation }}</h1><p><strong>Type :</strong> {{ vehicule.type_vehicule }}</p><p><strong>Capacité :</strong> {{ vehicule.capacite_kg }} kg</p><p><strong>Entreprise :</strong> {{ vehicule.entreprise.raison_sociale }}</p><a class="button" href="{% url 'vehicules:update' vehicule.pk %}">Modifier</a></div>{% endblock %}
