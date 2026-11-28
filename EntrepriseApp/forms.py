@@ -1,0 +1,9 @@
+from django.contrib.auth.forms import UserCreationForm
+
+from .models import Utilisateur
+
+
+class InscriptionForm(UserCreationForm):
+    class Meta(UserCreationForm.Meta):
+        model = Utilisateur
+        fields = ('username', 'email', 'telephone')

@@ -9,7 +9,7 @@ from .models import Expedition
 
 class ExpeditionViewTests(TestCase):
     def setUp(self):
-        user = Utilisateur.objects.create_user(
+        self.user = Utilisateur.objects.create_user(
             username='chargeur',
             email='chargeur@gmail.com',
             telephone='12345678',
@@ -20,7 +20,7 @@ class ExpeditionViewTests(TestCase):
             matricule_fiscale='1234567ANM001',
             type_entreprise='chargeur',
             adresse='Adresse de test suffisamment longue',
-            utilisateur=user,
+            utilisateur=self.user,
         )
         self.expedition = Expedition.objects.create(
             ville_depart='Tunis',
@@ -30,6 +30,7 @@ class ExpeditionViewTests(TestCase):
             description='Marchandise de test',
             entreprise=self.chargeur,
         )
+        self.client.login(username='chargeur', password='test-password')
 
     def test_list_and_detail_use_cbv_routes(self):
         response = self.client.get(reverse('expeditions:liste'))
@@ -61,10 +62,7 @@ class ExpeditionViewTests(TestCase):
             utilisateur=other_user,
         )
         response = self.client.post(
-            reverse(
-                'expeditions:create-for-company',
-                kwargs={'entreprise_id': self.chargeur.pk},
-            ),
+            reverse('expeditions:create'),
             {
                 'ville_depart': 'Sfax',
                 'ville_arrivee': 'Tunis',
@@ -113,3 +111,31 @@ class ExpeditionViewTests(TestCase):
         self.expedition.refresh_from_db()
         self.assertEqual(self.expedition.entreprise, self.chargeur)
         self.assertEqual(self.expedition.statut, 'publiee')
+
+    def test_user_cannot_update_or_delete_another_company_expedition(self):
+        other_user = Utilisateur.objects.create_user(
+            username='other-owner',
+            email='other-owner@gmail.com',
+            telephone='87654321',
+            password='test-password',
+        )
+        other_company = Entreprise.objects.create(
+            raison_sociale='Autre chargeur',
+            matricule_fiscale='7654321ANM001',
+            type_entreprise='chargeur',
+            adresse='Adresse suffisante pour autre chargeur',
+            utilisateur=other_user,
+        )
+        self.expedition.entreprise = other_company
+        self.expedition.save()
+
+        update = reverse(
+            'expeditions:update',
+            kwargs={'reference': self.expedition.reference},
+        )
+        delete = reverse(
+            'expeditions:delete',
+            kwargs={'reference': self.expedition.reference},
+        )
+        self.assertEqual(self.client.get(update).status_code, 404)
+        self.assertEqual(self.client.get(delete).status_code, 404)

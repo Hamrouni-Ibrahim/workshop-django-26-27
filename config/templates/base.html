@@ -15,7 +15,22 @@
             <a href="{% url 'expeditions:liste' %}">Expéditions</a>
             <a href="{% url 'vehicules:list' %}">Véhicules</a>
             <a href="{% url 'offres:liste' %}">Offres</a>
-            <a href="{% url 'admin:index' %}">Administration</a>
+            {% if user.is_authenticated %}
+                {% if user.entreprise.type_entreprise == 'transporteur' %}
+                    <a href="{% url 'vehicules:create' %}">Ajouter un véhicule</a>
+                {% elif user.entreprise.type_entreprise == 'chargeur' %}
+                    <a href="{% url 'expeditions:create' %}">Publier une expédition</a>
+                {% endif %}
+                <span>Connecté : {{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit">Se déconnecter</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Se connecter</a>
+                <a href="{% url 'inscription' %}">Créer un compte</a>
+            {% endif %}
+            {% if user.is_staff %}<a href="{% url 'admin:index' %}">Administration</a>{% endif %}
         </nav>
     </header>
     <main class="container">

@@ -7,7 +7,9 @@
             <h1>Expéditions publiées</h1>
             <p class="muted">Suivez les demandes de transport disponibles.</p>
         </div>
-        <a class="button" href="{% url 'expeditions:create' %}">Nouvelle expédition</a>
+        {% if user.is_authenticated and user.entreprise.type_entreprise == 'chargeur' %}
+            <a class="button" href="{% url 'expeditions:create' %}">Nouvelle expédition</a>
+        {% endif %}
     </div>
     <div class="card-grid">
     {% for expedition in expeditions %}
@@ -25,7 +27,9 @@
             <p class="muted">{{ expedition.poids_kg }} kg · {{ expedition.entreprise.raison_sociale }}</p>
             <div class="card-actions">
                 <a href="{% url 'expeditions:detail' expedition.reference %}">Voir le détail</a>
-                <a href="{% url 'expeditions:update' expedition.reference %}">Modifier</a>
+                {% if user.is_authenticated and user.entreprise.type_entreprise == 'chargeur' %}
+                    <a href="{% url 'expeditions:update' expedition.reference %}">Modifier</a>
+                {% endif %}
             </div>
         </article>
     {% empty %}

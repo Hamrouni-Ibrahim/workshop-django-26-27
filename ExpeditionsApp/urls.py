@@ -6,12 +6,7 @@ app_name = 'expeditions'
 
 urlpatterns = [
     path('', views.ExpeditionListView.as_view(), name='liste'),
-    path('create/', views.ExpeditionCreateStartView.as_view(), name='create'),
-    path(
-        'create/<int:entreprise_id>/',
-        views.ExpeditionCreateView.as_view(),
-        name='create-for-company',
-    ),
+    path('create/', views.ExpeditionCreateView.as_view(), name='create'),
     path(
         '<str:reference>/update/',
         views.ExpeditionUpdateView.as_view(),

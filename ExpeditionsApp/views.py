@@ -4,6 +4,7 @@ from django.shortcuts import get_object_or_404, render
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, TemplateView, UpdateView
 
+from EntrepriseApp.mixins import ChargeurRequisMixin
 from EntrepriseApp.models import Entreprise
 from .forms import ExpeditionForm
 from .models import Expedition
@@ -76,33 +77,14 @@ class ExpeditionDetailView(DetailView):
         return context
 
 
-class ExpeditionCreateStartView(TemplateView):
-    template_name = 'expeditions/select_chargeur.html'
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['chargeurs'] = Entreprise.objects.filter(
-            type_entreprise='chargeur',
-        ).order_by('raison_sociale')
-        return context
-
-
-class ExpeditionCreateView(CreateView):
+class ExpeditionCreateView(ChargeurRequisMixin, CreateView):
     model = Expedition
     form_class = ExpeditionForm
     template_name = 'expeditions/form.html'
     success_url = reverse_lazy('expeditions:liste')
 
-    def dispatch(self, request, *args, **kwargs):
-        self.entreprise = get_object_or_404(
-            Entreprise,
-            pk=kwargs['entreprise_id'],
-            type_entreprise='chargeur',
-        )
-        return super().dispatch(request, *args, **kwargs)
-
     def form_valid(self, form):
-        form.instance.entreprise = self.entreprise
+        form.instance.entreprise = self.request.user.entreprise
         try:
             return super().form_valid(form)
         except ValidationError as error:
@@ -110,7 +92,14 @@ class ExpeditionCreateView(CreateView):
             return self.form_invalid(form)
 
 
-class ExpeditionUpdateView(UpdateView):
+class ExpeditionsDeMonEntrepriseMixin:
+    def get_queryset(self):
+        return Expedition.objects.filter(entreprise=self.request.user.entreprise)
+
+
+class ExpeditionUpdateView(ChargeurRequisMixin,
+                           ExpeditionsDeMonEntrepriseMixin,
+                           UpdateView):
     model = Expedition
     form_class = ExpeditionForm
     template_name = 'expeditions/form.html'
@@ -119,7 +108,9 @@ class ExpeditionUpdateView(UpdateView):
     slug_url_kwarg = 'reference'
 
 
-class ExpeditionDeleteView(DeleteView):
+class ExpeditionDeleteView(ChargeurRequisMixin,
+                           ExpeditionsDeMonEntrepriseMixin,
+                           DeleteView):
     model = Expedition
     template_name = 'expeditions/confirm_delete.html'
     success_url = reverse_lazy('expeditions:liste')

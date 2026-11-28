@@ -9,7 +9,7 @@ from .models import Offre
 
 class OffreViewTests(TestCase):
     def setUp(self):
-        carrier_user = Utilisateur.objects.create_user(
+        self.carrier_user = Utilisateur.objects.create_user(
             username='offre-carrier',
             email='offre-carrier@gmail.com',
             telephone='12345678',
@@ -20,7 +20,7 @@ class OffreViewTests(TestCase):
             matricule_fiscale='1234567ANM001',
             type_entreprise='transporteur',
             adresse='Adresse de test suffisamment longue',
-            utilisateur=carrier_user,
+            utilisateur=self.carrier_user,
         )
         other_user = Utilisateur.objects.create_user(
             username='other-carrier',
@@ -63,6 +63,7 @@ class OffreViewTests(TestCase):
             disponible=True,
             entreprise=self.transporteur,
         )
+        self.client.login(username='offre-carrier', password='test-password')
 
     def create_offre(self):
         return Offre.objects.create(
@@ -74,10 +75,7 @@ class OffreViewTests(TestCase):
         )
 
     def test_create_assigns_transporteur_and_hides_sensitive_fields(self):
-        url = reverse(
-            'offres:ajouter-pour-transporteur',
-            kwargs={'entreprise_id': self.transporteur.pk},
-        )
+        url = reverse('offres:ajouter')
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
         self.assertNotIn('transporteur', response.context['form'].fields)
@@ -102,10 +100,7 @@ class OffreViewTests(TestCase):
 
     def test_create_reports_model_validation_errors_as_form_errors(self):
         self.create_offre()
-        url = reverse(
-            'offres:ajouter-pour-transporteur',
-            kwargs={'entreprise_id': self.transporteur.pk},
-        )
+        url = reverse('offres:ajouter')
         response = self.client.post(
             url,
             {

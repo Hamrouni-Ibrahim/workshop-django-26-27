@@ -18,10 +18,14 @@ from django.contrib import admin
 from django.urls import include, path
 from django.views.generic import RedirectView
 from .view import home, homewithName
+from EntrepriseApp.views import InscriptionView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', home, name='home'),
+    path('comptes/', include('django.contrib.auth.urls')),
+    path('comptes/inscription/', InscriptionView.as_view(), name='inscription'),
+    path('entreprises/', include('EntrepriseApp.urls')),
     path('expeditions/', include('ExpeditionsApp.urls')),
     path('vehicules/', include('VehiculesApp.urls')),
     path('offres/', include('OffresApp.urls')),
@@ -29,5 +33,4 @@ urlpatterns = [
     path('vehicule/update', RedirectView.as_view(url='/vehicules/'), name='vehicle-update-selector'),
     path('vehicule/update/', RedirectView.as_view(url='/vehicules/')),
     path('<str:nom>/', homewithName, name='home-with-name'),
-    
 ]

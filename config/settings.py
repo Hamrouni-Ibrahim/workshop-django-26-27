@@ -31,6 +31,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'EntrepriseApp',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -38,7 +39,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'VehiculesApp',
-    'EntrepriseApp',
     'ExpeditionsApp',
     'OffresApp'
 
@@ -127,3 +127,7 @@ STATICFILES_DIRS = [BASE_DIR / 'config' / 'static']
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AUTH_USER_MODEL = 'EntrepriseApp.Utilisateur'
+
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'expeditions:liste'
+LOGOUT_REDIRECT_URL = 'expeditions:liste'

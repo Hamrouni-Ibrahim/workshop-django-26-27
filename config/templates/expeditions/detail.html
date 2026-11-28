@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block title %}{{ expedition.reference }}{% endblock %}
 {% block content %}
-<div class="page-heading"><div><p class="eyebrow">Expédition</p><h1>{{ expedition.reference }}</h1></div><a class="button" href="{% url 'expeditions:update' expedition.reference %}">Modifier</a></div>
+<div class="page-heading"><div><p class="eyebrow">Expédition</p><h1>{{ expedition.reference }}</h1></div>{% if user.is_authenticated and user.entreprise.type_entreprise == 'chargeur' %}<a class="button" href="{% url 'expeditions:update' expedition.reference %}">Modifier</a>{% endif %}</div>
 <div class="card"><p class="route">{{ expedition.ville_depart }} <span>→</span> {{ expedition.ville_arrivee }}</p><p><strong>Date :</strong> {{ expedition.date_souhaitee|date:"d/m/Y" }}</p><p><strong>Poids :</strong> {{ expedition.poids_kg }} kg</p><p><strong>Entreprise :</strong> {{ expedition.entreprise.raison_sociale }}</p><p>{{ expedition.description }}</p></div>
 <h2>Offres reçues</h2>
 <div class="card-grid">{% for offre in offres %}<div class="card"><h3>{{ offre.transporteur.raison_sociale }}</h3><p>{{ offre.prix }} · {{ offre.get_statut_display }}</p></div>{% empty %}<p class="muted">Aucune offre pour le moment.</p>{% endfor %}</div>

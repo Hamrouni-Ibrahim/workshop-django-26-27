@@ -4,6 +4,7 @@ from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, TemplateView, UpdateView
 
+from EntrepriseApp.mixins import TransporteurRequisMixin
 from EntrepriseApp.models import Entreprise
 from ExpeditionsApp.models import Expedition
 from VehiculesApp.models import Vehicule
@@ -37,29 +38,13 @@ class OffreDetailView(DetailView):
         )
 
 
-class OffreCreateStartView(TemplateView):
-    template_name = 'offres/select_transporteur.html'
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['transporteurs'] = Entreprise.objects.filter(
-            type_entreprise='transporteur',
-        ).order_by('raison_sociale')
-        return context
-
-
-class OffreCreateView(CreateView):
+class OffreCreateView(TransporteurRequisMixin, CreateView):
     model = Offre
     form_class = OffreForm
     template_name = 'offres/form.html'
 
-    def dispatch(self, request, *args, **kwargs):
-        self.transporteur = get_object_or_404(
-            Entreprise,
-            pk=kwargs['entreprise_id'],
-            type_entreprise='transporteur',
-        )
-        return super().dispatch(request, *args, **kwargs)
+    def get_entreprise_courante(self):
+        return self.request.user.entreprise
 
     def get_form(self, form_class=None):
         form = super().get_form(form_class)
@@ -67,13 +52,13 @@ class OffreCreateView(CreateView):
             statut='publiee',
         )
         form.fields['vehicule'].queryset = Vehicule.objects.filter(
-            entreprise=self.transporteur,
+            entreprise=self.get_entreprise_courante(),
             disponible=True,
         )
         return form
 
     def form_valid(self, form):
-        form.instance.transporteur = self.transporteur
+        form.instance.transporteur = self.get_entreprise_courante()
         try:
             return super().form_valid(form)
         except ValidationError as error:
@@ -87,16 +72,20 @@ class OffreCreateView(CreateView):
         )
 
 
-class OffreUpdateView(UpdateView):
+class OffresDeMonEntrepriseMixin:
+    def get_queryset(self):
+        return Offre.objects.filter(
+            statut='proposee',
+            transporteur=self.request.user.entreprise,
+        ).select_related('transporteur', 'vehicule')
+
+
+class OffreUpdateView(TransporteurRequisMixin,
+                      OffresDeMonEntrepriseMixin,
+                      UpdateView):
     model = Offre
     form_class = OffreForm
     template_name = 'offres/form.html'
-
-    def get_queryset(self):
-        return Offre.objects.filter(statut='proposee').select_related(
-            'transporteur',
-            'vehicule',
-        )
 
     def get_form(self, form_class=None):
         form = super().get_form(form_class)
@@ -125,10 +114,9 @@ class OffreUpdateView(UpdateView):
         )
 
 
-class OffreDeleteView(DeleteView):
+class OffreDeleteView(TransporteurRequisMixin,
+                      OffresDeMonEntrepriseMixin,
+                      DeleteView):
     model = Offre
     template_name = 'offres/confirm_delete.html'
     success_url = reverse_lazy('offres:liste')
-
-    def get_queryset(self):
-        return Offre.objects.filter(statut='proposee')

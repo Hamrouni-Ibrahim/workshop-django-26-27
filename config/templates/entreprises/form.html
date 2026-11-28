@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Créer mon entreprise{% endblock %}
+
+{% block content %}
+<h1>Créer mon entreprise</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Créer l’entreprise</button>
+</form>
+{% endblock %}
