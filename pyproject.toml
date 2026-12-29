@@ -10,4 +10,7 @@ dependencies = [
     "djangorestframework>=3.18.3",
     "djangorestframework-simplejwt>=5.5.1",
     "python-dotenv>=1.2.4",
+    "a2a-sdk[http-server]>=1.4,<2",
+    "mcp>=2.3,<3",
+    "uvicorn>=0.30",
 ]

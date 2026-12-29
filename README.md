@@ -161,3 +161,25 @@ uv run python manage.py test
 La suite comprend des tests d'accès anonyme, de rôles, de propriété, de
 filtrage des offres, de lecture seule des entreprises, ainsi que l'obtention et
 l'utilisation des tokens DRF et JWT.
+
+## Atelier A2A — Bibliothécaire
+
+Les fichiers de l'atelier se trouvent dans `demo-a2a/`. Ils ajoutent un agent
+A2A minimal qui utilise un serveur MCP en mémoire :
+
+```powershell
+cd demo-a2a
+uv run python verifier_a2a.py
+uv run python agent_bibliothecaire.py
+```
+
+Dans un second terminal :
+
+```powershell
+cd demo-a2a
+uv run python client_bibliothecaire.py
+```
+
+La carte de l'agent est publiée sur
+`http://127.0.0.1:9001/.well-known/agent-card.json` et le point JSON-RPC sur
+`http://127.0.0.1:9001/a2a`.
